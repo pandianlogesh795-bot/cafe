@@ -1,0 +1,281 @@
+# Tamil (ta) translation catalog for Brew & Bite Cafe Platform
+# Language: ta
+msgid ""
+msgstr ""
+"Project-Id-Version: Brew & Bite 1.0\n"
+"POT-Creation-Date: 2026-12-29 19:30+0530\n"
+"PO-Revision-Date: 2026-12-29 19:30+0530\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Home"
+msgstr "முகப்பு"
+
+msgid "Menu"
+msgstr "மெனு"
+
+msgid "Full Menu"
+msgstr "முழு மெனு"
+
+msgid "Our Menu"
+msgstr "எங்கள் மெனு"
+
+msgid "Explore Menu"
+msgstr "மெனுவை பார்க்க"
+
+msgid "Explore Full Menu"
+msgstr "முழு மெனுவை பார்க்க"
+
+msgid "Reserve a Table"
+msgstr "மேசை முன்பதிவு"
+
+msgid "My Reservations"
+msgstr "எனது முன்பதிவுகள்"
+
+msgid "My Orders"
+msgstr "எனது ஆர்டர்கள்"
+
+msgid "My Pre-Orders"
+msgstr "எனது முன்பதிவு ஆர்டர்கள்"
+
+msgid "Dashboard"
+msgstr "டாஷ்போர்டு"
+
+msgid "Staff Dashboard"
+msgstr "பணியாளர் டாஷ்போர்டு"
+
+msgid "Cart"
+msgstr "கூடை"
+
+msgid "Your Cart"
+msgstr "உங்கள் கூடை"
+
+msgid "Logout"
+msgstr "வெளியேறு"
+
+msgid "Sign in with Google"
+msgstr "Google மூலம் உள்நுழையவும்"
+
+msgid "Continue with Google"
+msgstr "Google மூலம் தொடரவும்"
+
+msgid "Sign In"
+msgstr "உள்நுழைய"
+
+msgid "Sign Out"
+msgstr "வெளியேறு"
+
+msgid "Welcome to Brew & Bite"
+msgstr "Brew & Bite-க்கு வரவேற்கிறோம்"
+
+msgid "Handcrafted brews & warm plates, ready when you arrive."
+msgstr "கையால் தயாரிக்கப்பட்ட காபியும் சுவையான உணவுகளும் உங்களுக்காகத் தயார்."
+
+msgid "Today's Specials"
+msgstr "இன்றைய சிறப்பு உணவுகள்"
+
+msgid "Browse by Category"
+msgstr "வகையின்படி பார்க்க"
+
+msgid "Featured Menu Highlights"
+msgstr "சிறப்பு மெனு உணவுகள்"
+
+msgid "Featured"
+msgstr "சிறப்பு"
+
+msgid "Coffee"
+msgstr "காபி"
+
+msgid "Tea"
+msgstr "தேநீர்"
+
+msgid "Breakfast"
+msgstr "காலை உணவு"
+
+msgid "Lunch"
+msgstr "மதிய உணவு"
+
+msgid "Snacks"
+msgstr "சிற்றுண்டிகள்"
+
+msgid "Desserts"
+msgstr "இனிப்புகள்"
+
+msgid "Cold Drinks"
+msgstr "குளிர்பானங்கள்"
+
+msgid "Vegetarian"
+msgstr "சைவம்"
+
+msgid "Non-Vegetarian"
+msgstr "அசைவம்"
+
+msgid "Vegan"
+msgstr "வீகன்"
+
+msgid "All Categories"
+msgstr "அனைத்து வகைகளும்"
+
+msgid "All Diets"
+msgstr "அனைத்து உணவுகளும்"
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "Apply"
+msgstr "பயன்படுத்து"
+
+msgid "View Details"
+msgstr "விவரங்களைப் பார்க்க"
+
+msgid "See All Items"
+msgstr "அனைத்தையும் பார்க்க"
+
+msgid "Add to Pre-Order Cart"
+msgstr "ஆர்டர் கூடையில் சேர்க்க"
+
+msgid "Reserve a Table with This Dish"
+msgstr "இந்த உணவுடன் மேசை முன்பதிவு"
+
+msgid "Place Pre-Order"
+msgstr "முன்பதிவு ஆர்டர் செய்க"
+
+msgid "New Reservation"
+msgstr "புதிய முன்பதிவு"
+
+msgid "Cancel"
+msgstr "ரத்து செய்"
+
+msgid "Pending"
+msgstr "நிலுவையில்"
+
+msgid "Confirmed"
+msgstr "உறுதிசெய்யப்பட்டது"
+
+msgid "Cancelled"
+msgstr "ரத்துசெய்யப்பட்டது"
+
+msgid "Completed"
+msgstr "நிறைவடைந்தது"
+
+msgid "Placed"
+msgstr "பெறப்பட்டது"
+
+msgid "Preparing"
+msgstr "தயாராகிறது"
+
+msgid "Ready"
+msgstr "தயார்"
+
+msgid "Served"
+msgstr "வழங்கப்பட்டது"
+
+msgid "Category"
+msgstr "வகை"
+
+msgid "Diet Type"
+msgstr "உணவு வகை"
+
+msgid "Serving Size"
+msgstr "அளவு"
+
+msgid "Calories"
+msgstr "கலோரிகள்"
+
+msgid "Preparation Time"
+msgstr "தயாரிப்பு நேரம்"
+
+msgid "Spice Level"
+msgstr "காரம்"
+
+msgid "Order Summary"
+msgstr "ஆர்டர் சுருக்கம்"
+
+msgid "Total (INR)"
+msgstr "மொத்தம் (INR)"
+
+msgid "Previous"
+msgstr "முந்தைய"
+
+msgid "Next"
+msgstr "அடுத்தது"
+
+msgid "Ready to sign out?"
+msgstr "வெளியேற வேண்டுமா?"
+
+msgid "Stay Signed In"
+msgstr "உள்ளேயே இருக்க"
+
+msgid "Yes, Sign Out"
+msgstr "ஆம், வெளியேறு"
+
+msgid "Cafe Analytics Dashboard"
+msgstr "கபே பகுப்பாய்வு டாஷ்போர்டு"
+
+msgid "Reservations Today"
+msgstr "இன்றைய முன்பதிவுகள்"
+
+msgid "Total Logins Today"
+msgstr "இன்றைய உள்நுழைவுகள்"
+
+msgid "Unique Users (7 Days)"
+msgstr "தனிப்பட்ட பயனர்கள் (7 நாட்கள்)"
+
+msgid "Pre-Orders Today"
+msgstr "இன்றைய ஆர்டர்கள்"
+
+msgid "Reservations by Status"
+msgstr "நிலை வாரியான முன்பதிவுகள்"
+
+msgid "Top 5 Most-Reserved Dishes"
+msgstr "அதிகம் முன்பதிவு செய்யப்பட்ட 5 உணவுகள்"
+
+msgid "Small-Batch Roastery & Kitchen"
+msgstr "சிறப்பு காபி மற்றும் சமையலறை"
+
+msgid "Artisan Cafe"
+msgstr "ஆர்டிசன் கபே"
+
+msgid "min"
+msgstr "நிமி"
+
+msgid "minutes"
+msgstr "நிமிடங்கள்"
+
+msgid "items"
+msgstr "உருப்படிகள்"
+
+msgid "No reservations yet"
+msgstr "இதுவரை முன்பதிவுகள் இல்லை"
+
+msgid "No pre-orders yet"
+msgstr "இதுவரை ஆர்டர்கள் இல்லை"
+
+msgid "Your cart is empty"
+msgstr "உங்கள் கூடை காலியாக உள்ளது"
+
+msgid "Browse Menu"
+msgstr "மெனுவை பார்க்க"
+
+msgid "Continue Browsing"
+msgstr "தொடர்ந்து பார்க்க"
+
+msgid "Order More"
+msgstr "மேலும் ஆர்டர் செய்க"
+
+msgid "Confirm Reservation Request"
+msgstr "முன்பதிவை உறுதி செய்க"
+
+msgid "View My Reservations"
+msgstr "எனது முன்பதிவுகளைப் பார்க்க"
+
+msgid "Reservation Guidelines"
+msgstr "முன்பதிவு வழிகாட்டுதல்கள்"
+
+msgid "You Might Also Enjoy"
+msgstr "உங்களுக்கு இதுவும் பிடிக்கலாம்"
+
+msgid "Open daily: 08:00 AM – 09:00 PM IST"
+msgstr "தினமும் திறப்பு: காலை 08:00 – இரவு 09:00 IST"

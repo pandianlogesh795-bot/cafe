@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Pre-Order Cart" %} — Brew &amp; Bite{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+    <div>
+      <span class="bb-section-eyebrow">{% trans "Pre-Order" %}</span>
+      <h1 class="h2 fw-bold mb-0">{% trans "Your Cart" %}</h1>
+    </div>
+    <a href="{% url 'menu_list' %}" class="btn btn-outline-espresso btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>{% trans "Continue Browsing" %}
+    </a>
+  </div>
+
+  {% if cart_rows %}
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <div class="bb-panel overflow-hidden">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="bg-linen small text-uppercase text-cafe-muted">
+                <tr>
+                  <th class="ps-4">{% trans "Item" %}</th>
+                  <th>{% trans "Unit Price" %}</th>
+                  <th style="width:170px;">{% trans "Quantity" %}</th>
+                  <th>{% trans "Subtotal" %}</th>
+                  <th class="text-end pe-4"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in cart_rows %}
+                  <tr>
+                    <td class="ps-4">
+                      <a href="{% url 'dish_detail' row.item.pk %}" class="fw-semibold text-espresso text-decoration-none">{{ row.item.name }}</a>
+                      <div class="small text-cafe-muted">{{ row.item.get_category_display }}</div>
+                    </td>
+                    <td class="small">Rs. {{ row.item.price|floatformat:2 }}</td>
+                    <td>
+                      <form method="post" action="{% url 'cart_update' row.item.pk %}" class="d-flex gap-1 align-items-center">
+                        {% csrf_token %}
+                        {{ row.update_form.quantity }}
+                        <button type="submit" class="btn btn-sm btn-outline-espresso" title="{% trans 'Update' %}">
+                          <i class="bi bi-check-lg"></i>
+                        </button>
+                      </form>
+                    </td>
+                    <td class="fw-semibold">Rs. {{ row.subtotal|floatformat:2 }}</td>
+                    <td class="text-end pe-4">
+                      <form method="post" action="{% url 'cart_remove' row.item.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-circle" title="{% trans 'Remove' %}">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="bb-panel p-4">
+          <h2 class="h5 fw-bold mb-3">{% trans "Order Summary" %}</h2>
+          <div class="d-flex justify-content-between mb-2 small text-cafe-muted">
+            <span>{% trans "Pricing verified from live menu" %}</span>
+            <i class="bi bi-shield-check text-success"></i>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="fw-bold">{% trans "Total (INR)" %}</span>
+            <span class="fs-4 fw-bold text-caramel">Rs. {{ total|floatformat:2 }}</span>
+          </div>
+
+          <form method="post" action="{% url 'order_place' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="{{ checkout_form.notes.id_for_label }}" class="form-label small fw-semibold">{{ checkout_form.notes.label }}</label>
+              {{ checkout_form.notes }}
+            </div>
+            <button type="submit" class="btn btn-caramel w-100 btn-lg">
+              <i class="bi bi-bag-check me-2"></i>{% trans "Place Pre-Order" %}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="bb-panel p-5 text-center">
+      <i class="bi bi-bag fs-1 text-caramel d-block mb-3"></i>
+      <h2 class="h5">{% trans "Your cart is empty" %}</h2>
+      <p class="text-cafe-muted small mb-4">
+        {% trans "Browse our coffee, breakfasts, and desserts to add items for pre-order." %}
+      </p>
+      <a href="{% url 'menu_list' %}" class="btn btn-caramel">{% trans "Browse Menu" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

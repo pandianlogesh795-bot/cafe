@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Reserve a Table" %} — Brew &amp; Bite{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-7">
+      <div class="bb-panel p-4 p-md-5">
+        <span class="bb-section-eyebrow">{% trans "Table Booking" %}</span>
+        <h1 class="h2 fw-bold mb-2">{% trans "Reserve a Table" %}</h1>
+        <p class="text-cafe-muted small mb-4">
+          {% trans "Pick your preferred date, time slot, and optional dish. We will confirm your reservation shortly." %}
+        </p>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2">
+              {% for err in form.non_field_errors %}
+                <div>{{ err }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="{{ form.menu_item.id_for_label }}" class="form-label fw-semibold small">{{ form.menu_item.label }}</label>
+              {{ form.menu_item }}
+              {% if form.menu_item.errors %}<div class="text-danger small mt-1">{{ form.menu_item.errors|striptags }}</div>{% endif %}
+            </div>
+
+            <div class="col-md-6">
+              <label for="{{ form.date.id_for_label }}" class="form-label fw-semibold small">{{ form.date.label }} *</label>
+              {{ form.date }}
+              {% if form.date.errors %}<div class="text-danger small mt-1">{{ form.date.errors|striptags }}</div>{% endif %}
+            </div>
+
+            <div class="col-md-6">
+              <label for="{{ form.time.id_for_label }}" class="form-label fw-semibold small">{{ form.time.label }} *</label>
+              {{ form.time }}
+              <div class="form-text">{% trans "08:00 AM – 09:00 PM in 15-minute steps." %}</div>
+              {% if form.time.errors %}<div class="text-danger small mt-1">{{ form.time.errors|striptags }}</div>{% endif %}
+            </div>
+
+            <div class="col-md-6">
+              <label for="{{ form.guests.id_for_label }}" class="form-label fw-semibold small">{{ form.guests.label }} *</label>
+              {{ form.guests }}
+              {% if form.guests.errors %}<div class="text-danger small mt-1">{{ form.guests.errors|striptags }}</div>{% endif %}
+            </div>
+
+            <div class="col-md-6">
+              <label for="{{ form.phone.id_for_label }}" class="form-label fw-semibold small">{{ form.phone.label }} *</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors|striptags }}</div>{% endif %}
+            </div>
+
+            <div class="col-12">
+              <label for="{{ form.special_requests.id_for_label }}" class="form-label fw-semibold small">{{ form.special_requests.label }}</label>
+              {{ form.special_requests }}
+              {% if form.special_requests.errors %}<div class="text-danger small mt-1">{{ form.special_requests.errors|striptags }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button type="submit" class="btn btn-caramel px-4">
+              <i class="bi bi-check2-circle me-2"></i>{% trans "Confirm Reservation Request" %}
+            </button>
+            <a href="{% url 'my_bookings' %}" class="btn btn-outline-espresso">{% trans "View My Reservations" %}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="bb-panel p-4 bg-linen">
+        <h2 class="h5 fw-bold mb-3"><i class="bi bi-info-circle text-caramel me-2"></i>{% trans "Reservation Guidelines" %}</h2>
+        <ul class="small text-cafe-muted d-flex flex-column gap-2 mb-0 ps-3">
+          <li>{% trans "Dates allowed: Today up to 30 days ahead (Asia/Kolkata)." %}</li>
+          <li>{% trans "Opening hours: 08:00 AM to 09:00 PM in 15-minute slots." %}</li>
+          <li>{% trans "Same-day bookings must be later than the current time." %}</li>
+          <li>{% trans "Party size: 1 to 12 guests per online booking." %}</li>
+          <li>{% trans "Phone number: 10 to 15 digits (spaces or hyphens are cleaned automatically)." %}</li>
+          <li>{% trans "You can cancel any pending booking from My Reservations." %}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

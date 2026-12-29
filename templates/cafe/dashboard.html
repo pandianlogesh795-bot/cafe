@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Staff Dashboard" %} — Brew &amp; Bite{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+    <div>
+      <span class="bb-section-eyebrow">{% trans "Staff Overview" %}</span>
+      <h1 class="h2 fw-bold mb-0">{% trans "Cafe Analytics Dashboard" %}</h1>
+      <p class="small text-cafe-muted mb-0">{{ today|date:"l, d M Y" }} (Asia/Kolkata)</p>
+    </div>
+    <a href="/admin/" class="btn btn-espresso btn-sm">
+      <i class="bi bi-shield-lock me-1"></i>{% trans "Open Django Admin" %}
+    </a>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="bb-kpi-card d-flex align-items-center gap-3">
+        <div class="bb-kpi-icon"><i class="bi bi-calendar2-check"></i></div>
+        <div>
+          <div class="small text-cafe-muted">{% trans "Reservations Today" %}</div>
+          <div class="fs-2 fw-bold text-espresso lh-1 mt-1">{{ reservations_today }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="bb-kpi-card d-flex align-items-center gap-3">
+        <div class="bb-kpi-icon"><i class="bi bi-box-arrow-in-right"></i></div>
+        <div>
+          <div class="small text-cafe-muted">{% trans "Total Logins Today" %}</div>
+          <div class="fs-2 fw-bold text-espresso lh-1 mt-1">{{ total_logins_today }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="bb-kpi-card d-flex align-items-center gap-3">
+        <div class="bb-kpi-icon"><i class="bi bi-people"></i></div>
+        <div>
+          <div class="small text-cafe-muted">{% trans "Unique Users (7 Days)" %}</div>
+          <div class="fs-2 fw-bold text-espresso lh-1 mt-1">{{ unique_users_week }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="bb-kpi-card d-flex align-items-center gap-3">
+        <div class="bb-kpi-icon"><i class="bi bi-bag-check"></i></div>
+        <div>
+          <div class="small text-cafe-muted">{% trans "Pre-Orders Today" %}</div>
+          <div class="fs-2 fw-bold text-espresso lh-1 mt-1">{{ orders_today }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Breakdown + Top 5 Dishes -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-5">
+      <div class="bb-panel p-4 h-100">
+        <h2 class="h5 fw-bold mb-3">{% trans "Reservations by Status" %}</h2>
+        <div class="d-flex flex-column gap-3">
+          {% for key, data in status_counts.items %}
+            <div class="d-flex justify-content-between align-items-center p-2 px-3 rounded-3 bg-linen">
+              <span class="badge rounded-pill badge-status-{{ key }} px-3 py-2">{{ data.label }}</span>
+              <span class="fs-5 fw-bold text-espresso">{{ data.count }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="bb-panel p-4 h-100">
+        <h2 class="h5 fw-bold mb-3">{% trans "Top 5 Most-Reserved Dishes" %}</h2>
+        {% if top_dishes %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-0 small">
+              <thead class="text-cafe-muted">
+                <tr>
+                  <th>#</th>
+                  <th>{% trans "Dish" %}</th>
+                  <th>{% trans "Category" %}</th>
+                  <th class="text-end">{% trans "Reservations" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for dish in top_dishes %}
+                  <tr>
+                    <td class="fw-bold text-caramel">{{ forloop.counter }}</td>
+                    <td><a href="{% url 'dish_detail' dish.pk %}" class="text-decoration-none text-espresso fw-semibold">{{ dish.name }}</a></td>
+                    <td>{{ dish.get_category_display }}</td>
+                    <td class="text-end fw-bold">{{ dish.booking_count }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-cafe-muted small mb-0">{% trans "No dish-linked reservations yet." %}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="bb-panel p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 fw-bold mb-0">{% trans "Recent Reservations" %}</h2>
+          <a href="/admin/cafe/tablebooking/" class="small text-caramel text-decoration-none">{% trans "Manage" %} &rarr;</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0 small">
+            <tbody>
+              {% for b in recent_bookings %}
+                <tr>
+                  <td>{{ b.user.email|default:b.user.username|truncatechars:22 }}</td>
+                  <td>{{ b.date|date:"d M" }} {{ b.time|time:"H:i" }}</td>
+                  <td class="text-end"><span class="badge rounded-pill badge-status-{{ b.status }}">{{ b.get_status_display }}</span></td>
+                </tr>
+              {% empty %}
+                <tr><td class="text-cafe-muted">{% trans "No bookings yet." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="bb-panel p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 fw-bold mb-0">{% trans "Recent Logins (Read-Only)" %}</h2>
+          <a href="/admin/cafe/loginhistory/" class="small text-caramel text-decoration-none">{% trans "Audit Log" %} &rarr;</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0 small">
+            <tbody>
+              {% for log in recent_logins %}
+                <tr>
+                  <td>{{ log.email|default:log.name|truncatechars:22 }}</td>
+                  <td>{{ log.browser }}</td>
+                  <td class="text-end text-cafe-muted">{{ log.login_time|date:"d M H:i" }}</td>
+                </tr>
+              {% empty %}
+                <tr><td class="text-cafe-muted">{% trans "No login records yet." %}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

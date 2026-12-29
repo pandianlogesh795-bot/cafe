@@ -1,0 +1,65 @@
+{% load i18n %}
+<div class="col">
+  <article class="bb-card">
+    <a href="{% url 'dish_detail' item.pk %}" class="text-decoration-none">
+      <div class="bb-card-media">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.name }}" loading="lazy">
+        {% else %}
+          <div class="bb-img-placeholder cat-{{ item.category }}">
+            {% if item.category == 'coffee' %}
+              <i class="bi bi-cup-hot-fill"></i>
+            {% elif item.category == 'tea' %}
+              <i class="bi bi-cup-straw"></i>
+            {% elif item.category == 'cold_drinks' %}
+              <i class="bi bi-snow2"></i>
+            {% elif item.category == 'desserts' %}
+              <i class="bi bi-cake2-fill"></i>
+            {% elif item.category == 'breakfast' %}
+              <i class="bi bi-egg-fried"></i>
+            {% elif item.category == 'lunch' %}
+              <i class="bi bi-basket2-fill"></i>
+            {% else %}
+              <i class="bi bi-fire"></i>
+            {% endif %}
+            <span class="small fw-semibold text-uppercase opacity-75">{{ item.get_category_display }}</span>
+          </div>
+        {% endif %}
+
+        {% if item.is_featured %}
+          <span class="bb-featured-tag"><i class="bi bi-star-fill me-1"></i>{% trans "Featured" %}</span>
+        {% endif %}
+        <span class="bb-price-badge">Rs. {{ item.price|floatformat:2 }}</span>
+      </div>
+    </a>
+
+    <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
+      <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+        <span class="small text-uppercase fw-semibold text-caramel">{{ item.get_category_display }}</span>
+        <span class="bb-diet-dot bb-diet-{{ item.diet_type }}">
+          <i class="bi bi-circle-fill" style="font-size:0.48rem;"></i>
+          {{ item.get_diet_type_display }}
+        </span>
+      </div>
+
+      <h3 class="h5 fw-bold mb-2">
+        <a href="{% url 'dish_detail' item.pk %}" class="text-decoration-none text-espresso">
+          {{ item.name }}
+        </a>
+      </h3>
+
+      <p class="small text-cafe-muted mb-3 flex-grow-1">
+        {{ item.description|truncatewords:18 }}
+      </p>
+
+      <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light-subtle">
+        <span class="small text-cafe-muted">
+          <i class="bi bi-clock me-1"></i>{{ item.prep_time_minutes }} {% trans "min" %}
+        </span>
+        <a href="{% url 'dish_detail' item.pk %}" class="btn btn-sm btn-outline-espresso">
+          {% trans "View Details" %} <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+  </article>
+</div>

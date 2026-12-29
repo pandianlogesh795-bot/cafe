@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My Orders" %} — Brew &amp; Bite{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+    <div>
+      <span class="bb-section-eyebrow">{% trans "Order History" %}</span>
+      <h1 class="h2 fw-bold mb-0">{% trans "My Pre-Orders" %}</h1>
+    </div>
+    <a href="{% url 'menu_list' %}" class="btn btn-caramel">
+      <i class="bi bi-bag-plus me-1"></i>{% trans "Order More" %}
+    </a>
+  </div>
+
+  {% if orders %}
+    <div class="d-flex flex-column gap-4">
+      {% for order in orders %}
+        <div class="bb-panel overflow-hidden">
+          <div class="bg-linen px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom" style="border-color:var(--bb-border) !important;">
+            <div>
+              <span class="fw-bold me-2">{% trans "Order" %} #{{ order.pk }}</span>
+              <span class="small text-cafe-muted">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="fw-bold text-caramel">Rs. {{ order.total_amount|floatformat:2 }}</span>
+              <span class="badge rounded-pill badge-status-{{ order.status }} px-3 py-2">
+                {{ order.get_status_display }}
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0 small">
+                <thead class="text-cafe-muted">
+                  <tr>
+                    <th>{% trans "Item" %}</th>
+                    <th>{% trans "Qty" %}</th>
+                    <th>{% trans "Unit Price" %}</th>
+                    <th class="text-end">{% trans "Subtotal" %}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in order.items.all %}
+                    <tr>
+                      <td class="fw-medium">{{ item.item_name|default:item.menu_item.name }}</td>
+                      <td>{{ item.quantity }}</td>
+                      <td>Rs. {{ item.unit_price|floatformat:2 }}</td>
+                      <td class="text-end fw-semibold">Rs. {{ item.subtotal|floatformat:2 }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% if order.notes %}
+              <p class="small text-cafe-muted fst-italic mt-3 mb-0">
+                <i class="bi bi-chat-left-text me-1"></i>{{ order.notes }}
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="bb-panel p-5 text-center">
+      <i class="bi bi-receipt fs-1 text-caramel d-block mb-3"></i>
+      <h2 class="h5">{% trans "No pre-orders yet" %}</h2>
+      <p class="text-cafe-muted small mb-4">
+        {% trans "Place a pre-order from any dish page and track its preparation status here." %}
+      </p>
+      <a href="{% url 'menu_list' %}" class="btn btn-caramel">{% trans "Explore Menu" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

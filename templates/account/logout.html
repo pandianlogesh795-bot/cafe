@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign Out" %} — Brew &amp; Bite{% endblock %}
+
+{% block content %}
+<div class="container py-5 my-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="bb-panel p-4 p-md-5 text-center">
+        <div class="bb-kpi-icon mx-auto mb-3">
+          <i class="bi bi-box-arrow-right"></i>
+        </div>
+        <h2 class="fw-bold mb-2">{% trans "Ready to sign out?" %}</h2>
+        <p class="text-cafe-muted mb-4">
+          {% trans "Are you sure you want to log out of your Brew & Bite account?" %}
+        </p>
+
+        <form method="post" action="{% url 'account_logout' %}">
+          {% csrf_token %}
+          {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+          {% endif %}
+          <div class="d-flex gap-2 justify-content-center">
+            <a href="{% url 'home' %}" class="btn btn-outline-espresso">{% trans "Stay Signed In" %}</a>
+            <button type="submit" class="btn btn-espresso">{% trans "Yes, Sign Out" %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

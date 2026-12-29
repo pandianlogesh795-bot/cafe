@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Menu" %} — Brew &amp; Bite{% endblock %}
+
+{% block content %}
+<section class="bg-linen py-5 border-bottom" style="border-color: var(--bb-border) !important;">
+  <div class="container">
+    <span class="bb-section-eyebrow">{% trans "Handcrafted Daily" %}</span>
+    <h1 class="display-5 fw-bold mb-2">{% trans "Our Menu" %}</h1>
+    <p class="text-cafe-muted mb-0">
+      {% trans "Search by name or description, filter by category, diet preference, and price range in INR (Rs.)." %}
+    </p>
+  </div>
+</section>
+
+<div class="container py-5">
+  <!-- Filter Form -->
+  <div class="bb-panel p-3 p-md-4 mb-5">
+    <form method="get" action="{% url 'menu_list' %}" novalidate>
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger py-2 mb-3">
+          {% for err in form.non_field_errors %}
+            <div><i class="bi bi-exclamation-circle me-1"></i>{{ err }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4 col-lg-3">
+          <label for="{{ form.q.id_for_label }}" class="form-label small fw-semibold">{{ form.q.label }}</label>
+          {{ form.q }}
+          {% if form.q.errors %}<div class="text-danger small mt-1">{{ form.q.errors|striptags }}</div>{% endif %}
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <label for="{{ form.category.id_for_label }}" class="form-label small fw-semibold">{{ form.category.label }}</label>
+          {{ form.category }}
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <label for="{{ form.diet_type.id_for_label }}" class="form-label small fw-semibold">{{ form.diet_type.label }}</label>
+          {{ form.diet_type }}
+        </div>
+        <div class="col-6 col-md-3 col-lg-1.5" style="min-width:120px;">
+          <label for="{{ form.min_price.id_for_label }}" class="form-label small fw-semibold">{% trans "Min Rs." %}</label>
+          {{ form.min_price }}
+          {% if form.min_price.errors %}<div class="text-danger small mt-1">{{ form.min_price.errors|striptags }}</div>{% endif %}
+        </div>
+        <div class="col-6 col-md-3 col-lg-1.5" style="min-width:120px;">
+          <label for="{{ form.max_price.id_for_label }}" class="form-label small fw-semibold">{% trans "Max Rs." %}</label>
+          {{ form.max_price }}
+          {% if form.max_price.errors %}<div class="text-danger small mt-1">{{ form.max_price.errors|striptags }}</div>{% endif %}
+        </div>
+        <div class="col-md-6 col-lg d-flex gap-2">
+          <button type="submit" class="btn btn-espresso flex-grow-1">
+            <i class="bi bi-funnel me-1"></i>{% trans "Apply" %}
+          </button>
+          <a href="{% url 'menu_list' %}" class="btn btn-outline-espresso" title="{% trans 'Reset filters' %}">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Result Count -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="small text-cafe-muted mb-0">
+      {% blocktrans count counter=total_results %}
+        Showing <strong>{{ counter }}</strong> delicious item
+      {% plural %}
+        Showing <strong>{{ counter }}</strong> delicious items
+      {% endblocktrans %}
+    </p>
+  </div>
+
+  <!-- Cards Grid (9 per page, stacks nicely on mobile) -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for item in page_obj %}
+      {% include "cafe/includes/dish_card.html" with item=item %}
+    {% empty %}
+      <div class="col-12">
+        <div class="bb-panel p-5 text-center">
+          <i class="bi bi-search fs-1 text-caramel d-block mb-3"></i>
+          <h3 class="h5">{% trans "No matching items found" %}</h3>
+          <p class="text-cafe-muted small mb-3">
+            {% trans "Try clearing one of your filters or broadening the price range." %}
+          </p>
+          <a href="{% url 'menu_list' %}" class="btn btn-caramel btn-sm">{% trans "Show Full Menu" %}</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% include "cafe/includes/pagination.html" %}
+</div>
+{% endblock %}
