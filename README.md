@@ -81,8 +81,8 @@ Set `DJANGO_SECRET_KEY`, `DB_PASSWORD`, `GOOGLE_CLIENT_ID`, and `GOOGLE_CLIENT_S
 ### Step C — Create MySQL 8.0+ database & user (Setup S1)
 Run [`sql/01_create_database.sql`](sql/01_create_database.sql) in MySQL Workbench or CLI (replace `<YOUR_PASSWORD>` with the password stored in `.env`).
 ```sql
-SHOW GRANTS FOR 'cafe_user'@'localhost';
-SHOW GRANTS FOR 'cafe_user'@'127.0.0.1';
+SHOW GRANTS FOR 'cafe_app'@'localhost';
+SHOW GRANTS FOR 'cafe_app'@'127.0.0.1';
 ```
 
 ### Step D — Migrate, configure Site domain, create admin, seed menu
@@ -174,7 +174,7 @@ ALTER TABLE cafe_menuitem CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unico
 4. Update Django Site domain (`id=1`) to `yourdomain.com`.
 5. Back up MySQL regularly:
    ```bash
-   mysqldump -u cafe_user -p --single-transaction --default-character-set=utf8mb4 cafe_db > backup_cafe_db.sql
+   mysqldump -u cafe_app -p --single-transaction --default-character-set=utf8mb4 cafe_db > backup_cafe_db.sql
    ```
 
 ---
@@ -182,7 +182,7 @@ ALTER TABLE cafe_menuitem CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unico
 ## 8. Common Troubleshooting (Section 6)
 
 - **`mysqlclient` build error on Windows**: Python 3.12+ uses prebuilt wheels (`pip install mysqlclient`). On Python 3.11 without a wheel, install *Microsoft C++ Build Tools* ("Desktop development with C++") or upgrade to Python 3.12.
-- **MySQL 1045 Access denied**: Confirm `DB_PASSWORD` in `.env` matches MySQL user `'cafe_user'@'127.0.0.1'` and `'cafe_user'@'localhost'`. Never print the password; verify loaded length only via `python -c "import os; from dotenv import load_dotenv; load_dotenv(); print(len(os.getenv('DB_PASSWORD', '')))"`.
+- **MySQL 1045 Access denied**: Confirm `DB_PASSWORD` in `.env` matches MySQL user `'cafe_app'@'127.0.0.1'` and `'cafe_app'@'localhost'`. Never print the password; verify loaded length only via `python -c "import os; from dotenv import load_dotenv; load_dotenv(); print(len(os.getenv('DB_PASSWORD', '')))"`.
 - **Google `redirect_uri_mismatch`**: Use `http://127.0.0.1:8000` (not `localhost`), ensure trailing slash on `/accounts/google/login/callback/`, and confirm `Site.objects.get(id=1).domain == "127.0.0.1:8000"`.
 - **CSRF 403 error**: Verify `{% csrf_token %}` exists inside every `<form method="post">` and `CSRF_TRUSTED_ORIGINS` matches your browser origin.
 - **Images not showing**: Ensure `DJANGO_DEBUG=True` locally, `MEDIA_URL = "/media/"`, `MEDIA_ROOT = BASE_DIR / "media"`, and `static()` is appended in `cafe_project/urls.py`.

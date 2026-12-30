@@ -7,18 +7,18 @@ CREATE DATABASE IF NOT EXISTS cafe_db
   COLLATE utf8mb4_unicode_ci;
 
 -- Create dedicated app user for both localhost and 127.0.0.1
-CREATE USER IF NOT EXISTS 'cafe_user'@'localhost' IDENTIFIED BY '<YOUR_PASSWORD>';
-CREATE USER IF NOT EXISTS 'cafe_user'@'127.0.0.1' IDENTIFIED BY '<YOUR_PASSWORD>';
+CREATE USER IF NOT EXISTS 'cafe_app'@'localhost' IDENTIFIED BY '<YOUR_PASSWORD>';
+CREATE USER IF NOT EXISTS 'cafe_app'@'127.0.0.1' IDENTIFIED BY '<YOUR_PASSWORD>';
 
 -- Grant privileges on cafe_db and test_cafe_db (needed by `python manage.py test`)
-GRANT ALL PRIVILEGES ON cafe_db.* TO 'cafe_user'@'localhost';
-GRANT ALL PRIVILEGES ON test_cafe_db.* TO 'cafe_user'@'localhost';
+GRANT ALL PRIVILEGES ON cafe_db.* TO 'cafe_app'@'localhost';
+GRANT ALL PRIVILEGES ON test_cafe_db.* TO 'cafe_app'@'localhost';
 
-GRANT ALL PRIVILEGES ON cafe_db.* TO 'cafe_user'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON test_cafe_db.* TO 'cafe_user'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON cafe_db.* TO 'cafe_app'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON test_cafe_db.* TO 'cafe_app'@'127.0.0.1';
 
 FLUSH PRIVILEGES;
 
 -- Verify grants
-SHOW GRANTS FOR 'cafe_user'@'localhost';
-SHOW GRANTS FOR 'cafe_user'@'127.0.0.1';
+SHOW GRANTS FOR 'cafe_app'@'localhost';
+SHOW GRANTS FOR 'cafe_app'@'127.0.0.1';
